@@ -1,0 +1,80 @@
+[
+    {
+        "configured_tool_name": "ingest_gdp_file",
+        "description": "Read an uploaded GDP grid file, normalize it with the investment library, then parse it into records with the default library.",
+        "tool_type_name": "file_ingest_protocol",
+        "api_endpoint": {
+            "api_endpoint_name": "ingest_gdp_file_trigger",
+            "api_endpoint_path": "/files/ingest/ingest-gdp-file",
+            "api_method_type": "post",
+            "api_content_type": "application/json"
+        },
+        "target_entity_name": "gdp_reading",
+        "additional_json_data": {
+            "target_entity_name": "gdp_reading"
+        }
+    },
+    {
+        "configured_tool_name": "build_worker_passports",
+        "description": "Read worker rows, build skill passports with the Vridhi library, then stamp a source field with the default library.",
+        "tool_type_name": "entity_ingest_protocol",
+        "api_endpoint": {
+            "api_endpoint_name": "build_worker_passports_trigger",
+            "api_endpoint_path": "/entities/transform/build-worker-passports",
+            "api_method_type": "post",
+            "api_content_type": "application/json"
+        },
+        "target_entity_name": "skill_passport",
+        "additional_json_data": {
+            "source_entity_name": "worker",
+            "target_entity_name": "skill_passport"
+        }
+    },
+    {
+        "configured_tool_name": "ingest_external_users",
+        "description": "Fetch the public users API, keep the first rows with the default library, and shape them for the external user entity.",
+        "tool_type_name": "api_ingest_protocol",
+        "api_endpoint": {
+            "api_endpoint_name": "ingest_external_users_trigger",
+            "api_endpoint_path": "/ingest/api/ingest-external-users",
+            "api_method_type": "post",
+            "api_content_type": "application/json"
+        },
+        "target_entity_name": "external_user",
+        "additional_json_data": {
+            "url": "https://jsonplaceholder.typicode.com/users",
+            "method": "GET",
+            "target_entity_name": "external_user"
+        }
+    },
+    {
+        "configured_tool_name": "excel_to_csv_xls",
+        "description": "Convert XLS workbook to CSV",
+        "tool_type_name": "file_management",
+        "api_endpoint": {
+            "api_endpoint_name": "excel_to_csv_xls_trigger",
+            "api_endpoint_path": "/files/:fileId/tools/excel-to-csv",
+            "api_method_type": "post",
+            "api_content_type": "application/json"
+        },
+        "target_entity_name": null,
+        "additional_json_data": {
+            "source_file_format_name": "XLS"
+        }
+    },
+    {
+        "configured_tool_name": "excel_to_csv_xlsx",
+        "description": "Convert XLSX workbook to CSV",
+        "tool_type_name": "file_management",
+        "api_endpoint": {
+            "api_endpoint_name": "excel_to_csv_xlsx_trigger",
+            "api_endpoint_path": "/files/:fileId/tools/excel-to-csv",
+            "api_method_type": "post",
+            "api_content_type": "application/json"
+        },
+        "target_entity_name": null,
+        "additional_json_data": {
+            "source_file_format_name": "XLSX"
+        }
+    }
+]

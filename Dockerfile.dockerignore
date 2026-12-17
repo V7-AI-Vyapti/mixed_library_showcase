@@ -1,0 +1,23 @@
+# Deploy build for mixed_library_showcase.
+# Takes precedence over repo-root .dockerignore, which excludes all of generated/*.
+
+node_modules
+.pnpm-store
+.turbo
+dist
+build
+.env
+.env.*
+.git
+.gitignore
+
+# Keep other runtime-generated apps out of the build context.
+generated/*
+!generated/mixed_library_showcase/
+!generated/mixed_library_showcase/**
+
+# Exclude heavy artifacts inside generated projects.
+generated/**/node_modules
+generated/**/dist
+generated/**/.turbo
+generated/**/tmp

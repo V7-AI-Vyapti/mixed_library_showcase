@@ -1,0 +1,30 @@
+{
+    "name": "@vyapti/investment-function-registry",
+    "version": "1.0.0",
+    "description": "Investment pipeline functions for Vyapti configure-tools",
+    "private": true,
+    "license": "UNLICENSED",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "build": "tsc -p tsconfig.json",
+        "clean": "rm -rf dist"
+    },
+    "dependencies": {
+        "@vyapti/core": "workspace:*"
+    },
+    "devDependencies": {
+        "@types/node": "^22.10.7",
+        "typescript": "^5.7.3"
+    }
+}

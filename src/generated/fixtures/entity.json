@@ -1,0 +1,352 @@
+[
+    {
+        "entity_name": "region",
+        "description": "Geographic region used by market data and the region-key API.",
+        "fields": [
+            {
+                "field_name": "region_id",
+                "field_data_type": "AutoPK",
+                "attributes": {}
+            },
+            {
+                "field_name": "region_name",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "country",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "notes",
+                "field_data_type": "Text",
+                "attributes": {}
+            }
+        ]
+    },
+    {
+        "entity_name": "worker",
+        "description": "Worker record. The skill field is what the passport builder reads.",
+        "fields": [
+            {
+                "field_name": "worker_id",
+                "field_data_type": "AutoPK",
+                "attributes": {}
+            },
+            {
+                "field_name": "skill",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "phone",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "full_name",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "active",
+                "field_data_type": "Boolean",
+                "attributes": {}
+            }
+        ]
+    },
+    {
+        "entity_name": "skill",
+        "description": "Skill catalog joined into a worker passport.",
+        "fields": [
+            {
+                "field_name": "skill_id",
+                "field_data_type": "AutoPK",
+                "attributes": {}
+            },
+            {
+                "field_name": "skill_name",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "description",
+                "field_data_type": "Text",
+                "attributes": {}
+            }
+        ]
+    },
+    {
+        "entity_name": "experience",
+        "description": "Work history for one worker.",
+        "fields": [
+            {
+                "field_name": "experience_id",
+                "field_data_type": "AutoPK",
+                "attributes": {}
+            },
+            {
+                "field_name": "title",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "years",
+                "field_data_type": "Integer",
+                "attributes": {}
+            },
+            {
+                "field_name": "worker_id",
+                "field_data_type": "FK",
+                "attributes": {
+                    "target_entity": "worker",
+                    "join_column": "worker_id"
+                }
+            }
+        ]
+    },
+    {
+        "entity_name": "qualification",
+        "description": "Qualification held by one worker.",
+        "fields": [
+            {
+                "field_name": "qualification_id",
+                "field_data_type": "AutoPK",
+                "attributes": {}
+            },
+            {
+                "field_name": "qualification_name",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "level",
+                "field_data_type": "Integer",
+                "attributes": {}
+            },
+            {
+                "field_name": "worker_id",
+                "field_data_type": "FK",
+                "attributes": {
+                    "target_entity": "worker",
+                    "join_column": "worker_id"
+                }
+            }
+        ]
+    },
+    {
+        "entity_name": "counsellor",
+        "description": "Counsellor who can be linked to a pathway.",
+        "fields": [
+            {
+                "field_name": "counsellor_id",
+                "field_data_type": "AutoPK",
+                "attributes": {}
+            },
+            {
+                "field_name": "phone",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "full_name",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            }
+        ]
+    },
+    {
+        "entity_name": "assessment",
+        "description": "Saved assessment score for one worker.",
+        "fields": [
+            {
+                "field_name": "assessment_id",
+                "field_data_type": "AutoPK",
+                "attributes": {}
+            },
+            {
+                "field_name": "answers",
+                "field_data_type": "Text",
+                "attributes": {}
+            },
+            {
+                "field_name": "score",
+                "field_data_type": "Decimal",
+                "attributes": {}
+            },
+            {
+                "field_name": "worker_id",
+                "field_data_type": "FK",
+                "attributes": {
+                    "target_entity": "worker",
+                    "join_column": "worker_id"
+                }
+            },
+            {
+                "field_name": "passed",
+                "field_data_type": "Boolean",
+                "attributes": {}
+            }
+        ]
+    },
+    {
+        "entity_name": "pathway",
+        "description": "Career pathway planned for one worker.",
+        "fields": [
+            {
+                "field_name": "pathway_id",
+                "field_data_type": "AutoPK",
+                "attributes": {}
+            },
+            {
+                "field_name": "status",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "goal",
+                "field_data_type": "Text",
+                "attributes": {}
+            },
+            {
+                "field_name": "worker_id",
+                "field_data_type": "FK",
+                "attributes": {
+                    "target_entity": "worker",
+                    "join_column": "worker_id"
+                }
+            }
+        ]
+    },
+    {
+        "entity_name": "opportunity",
+        "description": "Job opportunity opened from a pathway.",
+        "fields": [
+            {
+                "field_name": "opportunity_id",
+                "field_data_type": "AutoPK",
+                "attributes": {}
+            },
+            {
+                "field_name": "location",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "title",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "pathway_id",
+                "field_data_type": "FK",
+                "attributes": {
+                    "target_entity": "pathway",
+                    "join_column": "pathway_id"
+                }
+            }
+        ]
+    },
+    {
+        "entity_name": "skill_passport",
+        "description": "Passport rows produced by the worker entity ingest.",
+        "fields": [
+            {
+                "field_name": "skill_passport_id",
+                "field_data_type": "AutoPK",
+                "attributes": {}
+            },
+            {
+                "field_name": "source",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "trade",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "qualification_summary",
+                "field_data_type": "Text",
+                "attributes": {}
+            },
+            {
+                "field_name": "skill_summary",
+                "field_data_type": "Text",
+                "attributes": {}
+            },
+            {
+                "field_name": "experience_years",
+                "field_data_type": "Integer",
+                "attributes": {}
+            },
+            {
+                "field_name": "worker_id",
+                "field_data_type": "FK",
+                "attributes": {
+                    "target_entity": "worker",
+                    "join_column": "worker_id"
+                }
+            }
+        ]
+    },
+    {
+        "entity_name": "gdp_reading",
+        "description": "Rows produced by the GDP file ingest.",
+        "fields": [
+            {
+                "field_name": "gdp_reading_id",
+                "field_data_type": "AutoPK",
+                "attributes": {}
+            },
+            {
+                "field_name": "gdp_pct_change",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "period",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            }
+        ]
+    },
+    {
+        "entity_name": "external_user",
+        "description": "Rows produced by the public-users API ingest.",
+        "fields": [
+            {
+                "field_name": "external_user_id",
+                "field_data_type": "AutoPK",
+                "attributes": {}
+            },
+            {
+                "field_name": "website",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "email",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "phone",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "full_name",
+                "field_data_type": "CharacterString",
+                "attributes": {}
+            },
+            {
+                "field_name": "external_id",
+                "field_data_type": "Integer",
+                "attributes": {}
+            }
+        ]
+    }
+]
